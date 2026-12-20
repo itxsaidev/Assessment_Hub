@@ -1,0 +1,65 @@
+name: Assessment Hub
+
+# Checks every change. Publishes the main branch, but only once the repository variable AZURE_DEPLOY is "true".
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assessment-hub-${{ github.ref }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    # Identifiers, not secrets: Vite puts them in the files the browser downloads.
+    # They must be set here. Application settings in the Azure portal don't reach a Vite build.
+    env:
+      VITE_ENTRA_TENANT_ID: ${{ vars.VITE_ENTRA_TENANT_ID }}
+      VITE_ENTRA_CLIENT_ID: ${{ vars.VITE_ENTRA_CLIENT_ID }}
+      VITE_SHAREPOINT_SITE_URL: ${{ vars.VITE_SHAREPOINT_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Check the configuration
+        run: |
+          missing=0
+          for name in VITE_ENTRA_TENANT_ID VITE_ENTRA_CLIENT_ID VITE_SHAREPOINT_SITE_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Add the repository variable $name (Settings > Secrets and variables > Actions > Variables)"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build # also checks the types
+
+      - name: Deploy to Azure Static Web Apps
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AZURE_DEPLOY == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          action: upload
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          # Publishes the files built and tested above instead of building them again
+          skip_app_build: true
+          app_location: web/dist
+          api_location: ''
+          output_location: ''

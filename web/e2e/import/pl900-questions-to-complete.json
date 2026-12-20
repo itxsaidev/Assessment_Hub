@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "fields": {
+        "QuestionID": "Q0051",
+        "Question": "Prepared question 1",
+        "OptionA": "Alpha",
+        "OptionB": "Beta",
+        "CorrectAnswer": "B",
+        "Explanation": "Because.",
+        "Domain": "Power Apps",
+        "Topic": "Canvas apps",
+        "QuestionType": "Single Select",
+        "IsBookmarked": false,
+        "IsActive": false,
+        "ReviewRequired": true,
+        "Source": "Practice, question 1 of 5. Incomplete – Options Required"
+      }
+    },
+    {
+      "fields": {
+        "QuestionID": "Q0052",
+        "Question": "Prepared question 2",
+        "OptionA": "Alpha",
+        "CorrectAnswer": "A",
+        "Explanation": "Because.",
+        "Domain": "Power Apps",
+        "Topic": "Canvas apps",
+        "QuestionType": "Single Select",
+        "IsBookmarked": false,
+        "IsActive": false,
+        "ReviewRequired": true,
+        "Source": "Practice, question 2 of 5. Incomplete – Options Required"
+      }
+    },
+    {
+      "checkAnswer": "Nothing else backs up the recorded answer.",
+      "fields": {
+        "QuestionID": "Q0053",
+        "Question": "Prepared question 3",
+        "OptionA": "Alpha",
+        "CorrectAnswer": "A",
+        "Explanation": "Because.",
+        "Domain": "Power Apps",
+        "Topic": "Canvas apps",
+        "QuestionType": "Single Select",
+        "IsBookmarked": false,
+        "IsActive": false,
+        "ReviewRequired": true,
+        "Source": "Practice, question 3 of 5. Incomplete – Options Required"
+      }
+    },
+    {
+      "fields": {
+        "QuestionID": "Q0054",
+        "Question": "Prepared question 4",
+        "OptionA": "Alpha",
+        "OptionB": "Beta",
+        "OptionC": "Gamma",
+        "OptionD": "Delta",
+        "CorrectAnswer": "A;C",
+        "Explanation": "Because.",
+        "Domain": "Power Apps",
+        "Topic": "Canvas apps",
+        "QuestionType": "Multiple Select",
+        "IsBookmarked": false,
+        "IsActive": false,
+        "ReviewRequired": true,
+        "Source": "Practice, question 4 of 5. Incomplete – Options Required"
+      }
+    }
+  ]
+}

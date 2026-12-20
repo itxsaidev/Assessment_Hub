@@ -1,0 +1,22 @@
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Execution logs
+logs/*
+!logs/.gitkeep
+
+# Local question sources (with answers) and SharePoint backups
+/import/
+
+# Azure deployment tokens and local Static Web Apps settings
+.azure/
+.swa/
+swa-cli.config.json
+*.PublishSettings
